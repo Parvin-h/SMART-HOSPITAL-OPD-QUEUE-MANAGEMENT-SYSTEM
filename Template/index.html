@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Hospital OPD Queue</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf3f8;
+            text-align: center;
+            padding: 25px;
+        }
+        .card {
+            background: white;
+            max-width: 750px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #cbd5e1;
+        }
+        h1 { color: #087e8b; }
+        input, select, button {
+            padding: 11px;
+            margin: 8px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+        }
+        button {
+            background: #087e8b;
+            color: white;
+            border: 0;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        th { background: #e0f2f1; }
+    </style>
+</head>
+<body>
+
+<h1>Smart Hospital OPD Queue</h1>
+<p>Patient token and waiting queue management</p>
+
+<div class="card">
+    <h2>Book Your Token</h2>
+    <form action="/book" method="POST">
+        <input type="text" name="name"
+               placeholder="Patient name" required>
+        <select name="department" required>
+            <option value="">Select department</option>
+            <option>General Medicine</option>
+            <option>Dental</option>
+            <option>Orthopedics</option>
+            <option>Cardiology</option>
+        </select>
+        <button type="submit">Generate Token</button>
+    </form>
+
+    {% if request.args.get('token') %}
+        <h3>Your token number is {{ request.args.get('token') }}</h3>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Current Queue</h2>
+    <h3>Currently serving: {{ current if current else "No patient" }}</h3>
+
+    <table>
+        <tr>
+            <th>Token</th>
+            <th>Patient</th>
+            <th>Department</th>
+            <th>Status</th>
+        </tr>
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient.id }}</td>
+            <td>{{ patient.name }}</td>
+            <td>{{ patient.department }}</td>
+            <td>{{ patient.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <form action="/next" method="POST">
+        <button type="submit">Call Next Patient</button>
+    </form>
+</div>
+
+</body>
+</html>
